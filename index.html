@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Document</title>
+        <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
+        <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    </head>
+    <body>
+        <div class="h-14 flex items-center justify-between bg-gray-100 shadow px-5">
+            <h1 class="text-2xl font-semibold">Logo</h1>
+            <div class="flex items-center gap-3" id="profile">
+                <p id="displayName">Xin chào: ...</p>
+                <button id="btn-logout" class="btn btn-secondary">Logout</button>
+            </div>
+            <a href="./html/login.html" id="btn-login">
+                <button class="btn btn-primary">Login</button>
+            </a>
+        </div>
+
+        <div class="p-10">
+            <div class="flex justify-between items-center">
+                <h1 class="text-xl">Tất cả sản phẩm</h1>
+                <a href="./html/add-product.html" class="btn btn-primary">Add new Product</a>
+            </div>
+            <div class="grid grid-cols-3 gap-5 mt-5" id="product-container">
+                <a href="" class="shadow-md p-5 rounded-xl border border-neutral-200">
+                    <img src="https://cdn2.cellphones.com.vn/insecure/rs:fill:358:358/q:90/plain/https://cellphones.com.vn/media/catalog/product/s/a/samsung-galaxy-s26-ultra-1.jpg" alt="" />
+                    <h1 class="font-medium mt-3">Samsung Galaxy S26 Ultra</h1>
+                    <p class="text-red-500 mt-1 text-xl font-bold">30.000.000đ</p>
+                </a>
+            </div>
+        </div>
+
+        <!-- link CDN của firebase -->
+        <!-- chữ defer có nghĩa là phải tải xong script ở trên thì mới tiếp tục xuống dưới tuần tự -->
+        <script defer src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+        <script defer src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+        <script defer src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+
+        <!-- Cấu hình nhận diện chủ sở hữu config -->
+        <script defer src="./firebase.config.js"></script>
+
+        <!-- thư viện swal giúp show thông báo -->
+        <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+        <script defer src="./js/check-login.js"></script>
+        <script defer src="./js/render-product.js"></script>
+    </body>
+</html>
